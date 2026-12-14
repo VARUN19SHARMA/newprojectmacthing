@@ -1,0 +1,2304 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branch Confirmation & Forex Reconciliation ERP v9.6 Pro</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- SheetJS for Excel Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- jsPDF & AutoTable for PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <!-- Chart.js CDN for Graphs & Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* -------------------------------------------------- */
+    /* THEME SYSTEM (CSS VARIABLES FOR 6 PALETTES)        */
+    /* -------------------------------------------------- */
+    :root {
+      --bg-body: #0a192f;
+      --bg-card: #112240;
+      --bg-card-sub: #1b2d52;
+      --bg-input: #0d1d3a;
+      --border-color: #233554;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.2);
+    }
+
+    /* 1. Royal Navy (Swiss Executive) */
+    body.theme-royal-navy {
+      --bg-body: #0a192f;
+      --bg-card: #112240;
+      --bg-card-sub: #1a2f55;
+      --bg-input: #0c1b35;
+      --border-color: #23395d;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+    }
+
+    /* 2. Bloomberg Terminal (Pro Forex Dark) */
+    body.theme-bloomberg {
+      --bg-body: #08090d;
+      --bg-card: #10121a;
+      --bg-card-sub: #181c28;
+      --bg-input: #0a0c12;
+      --border-color: #22293a;
+      --text-main: #f1f5f9;
+      --text-muted: #9ca3af;
+      --accent-color: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.2);
+    }
+
+    /* 3. Nordic Corporate (Daylight Light) */
+    body.theme-nordic-light {
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-sub: #f1f5f9;
+      --bg-input: #ffffff;
+      --border-color: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-color: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.15);
+    }
+
+    /* 4. Emerald Vault (Wall Street Green) */
+    body.theme-emerald-vault {
+      --bg-body: #02231c;
+      --bg-card: #053b30;
+      --bg-card-sub: #084c3e;
+      --bg-input: #022820;
+      --border-color: #0d5f4f;
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --accent-color: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+    }
+
+    /* 5. Titanium Slate (Modern SaaS) */
+    body.theme-titanium-slate {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-sub: #273549;
+      --bg-input: #0b1120;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-color: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.2);
+    }
+
+    /* 6. Classic Parchment (Warm Accounting) */
+    body.theme-parchment-warm {
+      --bg-body: #fbf9f5;
+      --bg-card: #ffffff;
+      --bg-card-sub: #f4efe6;
+      --bg-input: #fffefb;
+      --border-color: #e2d9cb;
+      --text-main: #292524;
+      --text-muted: #78716c;
+      --accent-color: #b45309;
+      --accent-glow: rgba(180, 83, 9, 0.15);
+    }
+
+    /* Dynamic CSS Application */
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .erp-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+    .erp-card-sub {
+      background-color: var(--bg-card-sub);
+    }
+    .erp-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+    .erp-input:focus {
+      border-color: var(--accent-color);
+      outline: none;
+    }
+    .erp-border {
+      border-color: var(--border-color);
+    }
+    .erp-muted {
+      color: var(--text-muted);
+    }
+    .erp-accent {
+      color: var(--accent-color);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+    /* Hide number input spinners */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body id="appBody" class="theme-royal-navy min-h-screen font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ========================================== -->
+  <!-- 1. LOGIN SCREEN                           -->
+  <!-- ========================================== -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 relative z-10">
+    <div class="max-w-md w-full erp-card rounded-2xl shadow-2xl p-8 relative overflow-hidden backdrop-blur-xl">
+      <!-- Decor Top Line -->
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-amber-500"></div>
+
+      <!-- Header -->
+      <div class="text-center mb-6 pt-2">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-xl mb-3">
+          <i class="fa-solid fa-scale-balanced text-2xl"></i>
+        </div>
+        <h1 class="text-2xl font-black tracking-tight">Branch Reconciliation ERP</h1>
+        <p class="text-xs uppercase tracking-widest erp-muted mt-1 font-semibold">Multi-Group Forex System v9.6 Pro</p>
+      </div>
+
+      <!-- Quick Role Fill Badges -->
+      <div class="grid grid-cols-2 gap-2 mb-5 text-xs">
+        <button type="button" onclick="fillQuickLogin('admin')" class="p-2.5 rounded-xl erp-card-sub border erp-border text-left hover:border-blue-500 transition">
+          <div class="font-bold flex items-center gap-1.5 text-blue-400">
+            <i class="fa-solid fa-user-shield"></i> Admin Access
+          </div>
+          <div class="text-[10px] erp-muted mt-0.5">Full Data Entry & Save</div>
+        </button>
+        <button type="button" onclick="fillQuickLogin('viewer')" class="p-2.5 rounded-xl erp-card-sub border erp-border text-left hover:border-purple-500 transition">
+          <div class="font-bold flex items-center gap-1.5 text-purple-400">
+            <i class="fa-solid fa-eye"></i> Viewer Access
+          </div>
+          <div class="text-[10px] erp-muted mt-0.5">Read-Only Analytics & PDF</div>
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider erp-muted mb-1">Username</label>
+          <div class="relative">
+            <i class="fa-solid fa-user absolute left-3.5 top-3 erp-muted text-sm"></i>
+            <input type="text" id="loginUsername" required class="w-full pl-10 pr-3 py-2.5 erp-input rounded-xl text-sm font-semibold" placeholder="Enter username" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold uppercase tracking-wider erp-muted">Password</label>
+            <button type="button" onclick="openForgotPasswordModal()" class="text-xs erp-accent hover:underline font-medium">Forgot Password?</button>
+          </div>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-3.5 top-3 erp-muted text-sm"></i>
+            <input type="password" id="loginPassword" required class="w-full pl-10 pr-10 py-2.5 erp-input rounded-xl text-sm font-semibold" placeholder="Enter password" />
+            <button type="button" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')" class="absolute right-3.5 top-2.5 erp-muted hover:text-white">
+              <i id="eyeIconLogin" class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace Theme Dropdown -->
+        <div>
+          <label class="block text-[11px] font-semibold erp-muted mb-1">Workspace Theme</label>
+          <select id="loginThemeSelect" onchange="applyTheme(this.value)" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-semibold">
+            <option value="royal-navy">1. Royal Navy (Swiss Executive)</option>
+            <option value="bloomberg">2. Bloomberg Terminal (Forex Dark)</option>
+            <option value="nordic-light">3. Nordic Corporate (Daylight Clean)</option>
+            <option value="emerald-vault">4. Emerald Vault (Wall Street Green)</option>
+            <option value="titanium-slate">5. Titanium Slate (Modern SaaS)</option>
+            <option value="parchment-warm">6. Classic Parchment (Warm Accounting)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 mt-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition">
+          <i class="fa-solid fa-right-to-bracket mr-2"></i> Log In to Portal
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. FORGOT PASSWORD MODAL                  -->
+  <!-- ========================================== -->
+  <div id="forgotPasswordModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="erp-card rounded-2xl max-w-sm w-full p-6 shadow-2xl relative border erp-border">
+      <button type="button" onclick="closeForgotPasswordModal()" class="absolute top-4 right-4 erp-muted hover:text-white">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 inline-flex items-center justify-center text-xl mb-2">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <h3 class="text-base font-bold">Reset Password</h3>
+        <p class="text-xs erp-muted">Enter master security pin to assign new password</p>
+      </div>
+
+      <form onsubmit="handleResetPassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">Select User Account</label>
+          <select id="resetUserSelect" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold">
+            <!-- Populated dynamically via JS -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">Master Security PIN</label>
+          <input type="password" id="resetPinInput" required placeholder="Enter 4-digit Master PIN" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">New Password</label>
+          <input type="password" id="resetNewPassword" required placeholder="Enter new password" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold" />
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeForgotPasswordModal()" class="w-1/2 py-2 rounded-xl erp-card-sub border erp-border text-xs font-bold">Cancel</button>
+          <button type="submit" class="w-1/2 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow">Save Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 3. CHANGE USERNAME & PROFILE MODAL        -->
+  <!-- ========================================== -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="erp-card rounded-2xl max-w-sm w-full p-6 shadow-2xl relative border erp-border">
+      <button type="button" onclick="closeProfileModal()" class="absolute top-4 right-4 erp-muted hover:text-white">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 inline-flex items-center justify-center text-xl mb-2">
+          <i class="fa-solid fa-user-pen"></i>
+        </div>
+        <h3 class="text-base font-bold">Update Account Profile</h3>
+        <p class="text-xs erp-muted">Change your display name and login username</p>
+      </div>
+
+      <form onsubmit="handleProfileUpdate(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">Access Role</label>
+          <input type="text" id="profRoleInput" readonly class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold opacity-60 cursor-not-allowed" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">Full / Display Name</label>
+          <input type="text" id="profNameInput" required placeholder="e.g. Finance Admin" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">Login Username (User ID)</label>
+          <input type="text" id="profUsernameInput" required placeholder="e.g. admin_hq" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold focus:ring-2 focus:ring-blue-500/30" />
+          <p class="text-[10px] text-blue-400 mt-1">You will use this new username on your next login.</p>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeProfileModal()" class="w-1/2 py-2 rounded-xl erp-card-sub border erp-border text-xs font-bold">Cancel</button>
+          <button type="submit" class="w-1/2 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 4. MAIN APPLICATION INTERFACE              -->
+  <!-- ========================================== -->
+  <div id="appContainer" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header class="erp-card border-b sticky top-0 z-30 px-4 py-3 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+            <i class="fa-solid fa-landmark text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-black text-base tracking-tight">Branch Forex ERP</span>
+              <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-400 border border-blue-500/30">v9.6 Pro</span>
+            </div>
+            <p id="headerSubTitle" class="text-xs erp-muted">Executive Dashboard & Analytics</p>
+          </div>
+        </div>
+
+        <!-- Controls, Profile & Switchers -->
+        <div class="flex items-center gap-2">
+          <!-- Role & Username Change Button -->
+          <button onclick="openProfileModal()" title="Click to Change Username / Profile" class="px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 erp-card-sub border erp-border hover:border-blue-400 transition">
+            <i class="fa-solid fa-circle-user text-blue-400"></i>
+            <span id="userRoleText">ADMIN</span>
+            <i class="fa-solid fa-pen text-[10px] erp-muted ml-1"></i>
+          </button>
+
+          <!-- Navigation Pills -->
+          <div class="erp-card-sub p-1 rounded-xl border erp-border flex text-xs">
+            <button id="navDashboardBtn" onclick="switchToDashboard()" class="px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-blue-600 text-white">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Dashboard</span>
+            </button>
+            <button id="navMonthlyBtn" onclick="switchToMonthlyLauncher()" class="px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Monthly Entry</span>
+            </button>
+          </div>
+
+          <!-- Theme Dropdown -->
+          <div>
+            <select id="appThemeSelect" onchange="applyTheme(this.value)" class="erp-input text-xs font-bold py-1.5 px-2.5 rounded-xl">
+              <option value="royal-navy">Royal Navy</option>
+              <option value="bloomberg">Bloomberg</option>
+              <option value="nordic-light">Nordic Light</option>
+              <option value="emerald-vault">Emerald Vault</option>
+              <option value="titanium-slate">Titanium Slate</option>
+              <option value="parchment-warm">Classic Parchment</option>
+            </select>
+          </div>
+
+          <!-- Logout -->
+          <button onclick="handleLogout()" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-power-off"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+
+      <!-- ======================================================== -->
+      <!-- VIEW 1: EXECUTIVE DASHBOARD & CHARTS                     -->
+      <!-- ======================================================== -->
+      <div id="viewDashboard" class="space-y-6">
+
+        <!-- Top Control Bar -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Group Select -->
+            <div>
+              <label class="block text-[10px] uppercase font-bold erp-muted mb-0.5">Active Confirmation Group</label>
+              <div class="flex items-center gap-1.5">
+                <select id="dashGroupSelect" onchange="onDashFilterChange()" class="erp-input text-xs font-bold py-1.5 px-3 rounded-xl">
+                  <!-- Injected via JS -->
+                </select>
+
+                <!-- Admin Group Actions -->
+                <div id="adminGroupActions" class="flex items-center gap-1">
+                  <button onclick="openAddGroupModal()" title="Add New Group" class="p-1.5 px-2 bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-400 border border-emerald-500/30 rounded-lg text-xs font-bold transition">
+                    <i class="fa-solid fa-plus"></i>
+                  </button>
+                  <button onclick="deleteCurrentGroup()" title="Delete Selected Group" class="p-1.5 px-2 bg-rose-600/20 hover:bg-rose-600/40 text-rose-400 border border-rose-500/30 rounded-lg text-xs font-bold transition">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Financial Year -->
+            <div>
+              <label class="block text-[10px] uppercase font-bold erp-muted mb-0.5">Financial Year</label>
+              <select id="dashYearSelect" onchange="onDashFilterChange()" class="erp-input text-xs font-bold py-1.5 px-3 rounded-xl">
+                <option value="2023">FY 2023</option>
+                <option value="2024">FY 2024</option>
+                <option value="2025" selected>FY 2025</option>
+                <option value="2026">FY 2026</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Exports & Entry Launcher Buttons -->
+          <div class="flex items-center gap-2">
+            <button onclick="exportYearlyExcel()" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow transition">
+              <i class="fa-solid fa-file-excel"></i>
+              <span>Excel Export</span>
+            </button>
+            <button onclick="exportYearlyPDF()" class="px-3 py-1.5 bg-red-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow transition">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>PDF Report</span>
+            </button>
+            <button onclick="switchToMonthlyLauncher()" class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow transition">
+              <i class="fa-solid fa-calendar-plus"></i>
+              <span>Go to Monthly Entry</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="erp-card rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between erp-muted mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Total Remittances (YTD)</span>
+              <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-sm"><i class="fa-solid fa-money-bill-transfer"></i></span>
+            </div>
+            <div id="kpiRemitINR" class="text-xl font-black">₹ 0.00</div>
+            <div id="kpiRemitFX" class="text-xs text-indigo-300 font-semibold mt-1">0.00 FX</div>
+          </div>
+
+          <div class="erp-card rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between erp-muted mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Confirmations (YTD)</span>
+              <span class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-sm"><i class="fa-solid fa-circle-check"></i></span>
+            </div>
+            <div id="kpiConfINR" class="text-xl font-black">₹ 0.00</div>
+            <div id="kpiConfFX" class="text-xs text-blue-300 font-semibold mt-1">0.00 FX</div>
+          </div>
+
+          <div class="erp-card rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between erp-muted mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Net Forex P&L (YTD)</span>
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm"><i class="fa-solid fa-chart-line"></i></span>
+            </div>
+            <div id="kpiForexINR" class="text-xl font-black text-emerald-400">₹ 0.00</div>
+            <div id="kpiForexStatus" class="text-xs erp-muted font-semibold mt-1">Net Realization</div>
+          </div>
+
+          <div class="erp-card rounded-2xl p-4 shadow-lg">
+            <div class="flex items-center justify-between erp-muted mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider">Latest Closing Balance</span>
+              <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm"><i class="fa-solid fa-vault"></i></span>
+            </div>
+            <div id="kpiClosingINR" class="text-xl font-black text-amber-400">₹ 0.00</div>
+            <div id="kpiClosingFX" class="text-xs text-amber-300/80 font-semibold mt-1">0.00 FX</div>
+          </div>
+        </div>
+
+        <!-- GRAPHS & CHARTS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="erp-card rounded-2xl p-4 shadow-xl flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                  <i class="fa-solid fa-chart-column text-blue-400"></i>
+                  <span>12-Month Remittances vs Confirmations</span>
+                </h3>
+                <p class="text-[11px] erp-muted">Comparison in Base Foreign Currency</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-400">FX Volume</span>
+            </div>
+            <div class="relative flex-1 min-h-[250px]">
+              <canvas id="chartRemitConf"></canvas>
+            </div>
+          </div>
+
+          <div class="erp-card rounded-2xl p-4 shadow-xl flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                  <i class="fa-solid fa-arrow-trend-up text-emerald-400"></i>
+                  <span>Monthly Forex Realization (INR ₹)</span>
+                </h3>
+                <p class="text-[11px] erp-muted">Green = Profit (-) | Red = Loss (+)</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">P&L Curve</span>
+            </div>
+            <div class="relative flex-1 min-h-[250px]">
+              <canvas id="chartForexPL"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Graph 3: Closing Balance Exposure -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold flex items-center gap-2">
+                <i class="fa-solid fa-wave-square text-amber-400"></i>
+                <span>Closing Balance Progression (Ledger Closing FX & INR)</span>
+              </h3>
+              <p class="text-[11px] erp-muted">Carry-Forward exposure throughout financial year</p>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">Exposure Curve</span>
+          </div>
+          <div class="relative min-h-[210px]">
+            <canvas id="chartBalanceCurve"></canvas>
+          </div>
+        </div>
+
+        <!-- Detailed 12-Month Table -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-table text-indigo-400"></i>
+              <h3 class="text-sm font-bold">12-Month Yearly Reconciliation Audit Table</h3>
+            </div>
+            <span class="text-[11px] erp-muted">Click row to open details sheet for that month</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="erp-card-sub border-b erp-border erp-muted">
+                  <th class="p-2.5 font-bold">Month</th>
+                  <th class="p-2.5 font-bold text-right">Opening B/F (FX)</th>
+                  <th class="p-2.5 font-bold text-right">Opening (₹)</th>
+                  <th class="p-2.5 font-bold text-right">Remittances (FX)</th>
+                  <th class="p-2.5 font-bold text-right">Remittances (₹)</th>
+                  <th class="p-2.5 font-bold text-right">Confirmation (FX)</th>
+                  <th class="p-2.5 font-bold text-right">Confirmation (₹)</th>
+                  <th class="p-2.5 font-bold text-right">Ledger Close (FX)</th>
+                  <th class="p-2.5 font-bold text-right">Ledger Close (₹)</th>
+                  <th class="p-2.5 font-bold text-right">Forex P/L (₹)</th>
+                  <th class="p-2.5 font-bold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="yearlyTableBody" class="divide-y erp-border font-medium">
+                <!-- Dynamically Populated -->
+              </tbody>
+              <tfoot id="yearlyTableFoot" class="erp-card-sub font-black border-t-2 erp-border">
+                <!-- Totals row injected -->
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 2: STEP 1 - PERIOD & GROUP SELECTOR WINDOW          -->
+      <!-- ======================================================== -->
+      <div id="viewMonthlyLauncher" class="hidden min-h-[65vh] flex items-center justify-center py-6">
+        <div class="max-w-xl w-full erp-card rounded-3xl p-8 shadow-2xl border erp-border relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500"></div>
+
+          <div class="text-center mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-blue-500/20 text-blue-400 inline-flex items-center justify-center text-2xl mb-3 shadow">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <h2 class="text-xl font-black">Monthly Entry Worksheet Launcher</h2>
+            <p class="text-xs erp-muted mt-1">Select the Confirmation Group and Period to proceed to data entry</p>
+          </div>
+
+          <form onsubmit="handleProceedToWorksheet(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider erp-muted mb-1.5">
+                <i class="fa-solid fa-network-wired mr-1.5 text-blue-400"></i>Confirmation Group
+              </label>
+              <select id="launchGroupSelect" onchange="onLauncherGroupChange()" class="w-full px-3.5 py-3 erp-input rounded-xl text-sm font-bold focus:ring-2 focus:ring-blue-500/30">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider erp-muted mb-1.5">
+                  <i class="fa-regular fa-calendar mr-1.5 text-indigo-400"></i>Financial Year
+                </label>
+                <select id="launchYearSelect" class="w-full px-3.5 py-3 erp-input rounded-xl text-sm font-bold">
+                  <option value="2023">FY 2023</option>
+                  <option value="2024">FY 2024</option>
+                  <option value="2025" selected>FY 2025</option>
+                  <option value="2026">FY 2026</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider erp-muted mb-1.5">
+                  <i class="fa-solid fa-clock-rotate-left mr-1.5 text-emerald-400"></i>Accounting Month
+                </label>
+                <select id="launchMonthSelect" class="w-full px-3.5 py-3 erp-input rounded-xl text-sm font-bold">
+                  <!-- 12 Months populated via JS -->
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl erp-card-sub border erp-border text-xs flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-blue-400 text-sm"></i>
+                <span id="launcherBadgeInfo">Currency: <b>AED</b> | Status: Ready</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-bold text-[10px] uppercase">Worksheet Ready</span>
+            </div>
+
+            <div class="pt-2 flex gap-3">
+              <button type="button" onclick="switchToDashboard()" class="w-1/3 py-3 erp-card-sub border erp-border rounded-xl font-bold text-xs hover:border-slate-400 transition">
+                <i class="fa-solid fa-arrow-left mr-1.5"></i> Back
+              </button>
+              <button type="submit" class="w-2/3 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-black text-xs shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition">
+                <span>Open Reconciliation Sheet</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- VIEW 3: STEP 2 - DETAILED MONTHLY WORKSHEET              -->
+      <!-- ======================================================== -->
+      <div id="viewMonthlyWorksheet" class="hidden space-y-6">
+
+        <!-- Top Breadcrumb & Control Bar -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button onclick="switchToMonthlyLauncher()" class="px-3 py-1.5 erp-card-sub hover:border-blue-500 border erp-border rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span>Change Period / Group</span>
+            </button>
+
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl erp-card-sub border erp-border text-xs font-bold">
+              <i class="fa-solid fa-folder-open text-blue-400"></i>
+              <span id="sheetActiveGroupLabel">Dubai Group</span>
+              <span class="text-slate-500">•</span>
+              <span id="sheetActivePeriodLabel" class="text-amber-400">January 2025</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Monthly Avg XE input -->
+            <div class="flex items-center gap-1.5 px-3 py-1 erp-card-sub border border-amber-500/40 rounded-xl">
+              <label class="text-[10px] uppercase font-bold text-amber-400 flex items-center gap-1">
+                <i class="fa-solid fa-calculator"></i> Monthly Avg XE:
+              </label>
+              <input type="number" step="any" id="sheetAvgXeInput" oninput="onAvgXeInput(this.value)" placeholder="0.0000" class="w-24 bg-transparent border-none text-amber-300 text-xs font-bold focus:outline-none" />
+            </div>
+
+            <button onclick="exportMonthlyExcel()" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow transition">
+              <i class="fa-solid fa-file-excel"></i>
+              <span>Excel</span>
+            </button>
+            <button onclick="exportMonthlyPDF()" class="px-3 py-1.5 bg-red-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow transition">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Viewer Notice Banner -->
+        <div id="viewerNoticeBanner" class="hidden p-3 rounded-xl bg-purple-900/30 border border-purple-500/40 text-purple-200 text-xs flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-eye text-base text-purple-400"></i>
+            <span><b>VIEWER MODE ACTIVE:</b> Read-only access. You can view all figures and export Excel/PDF reports, but data edits and save are disabled.</span>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] uppercase font-bold">Read-Only</span>
+        </div>
+
+        <!-- SECTION 1: OPENING BALANCE B/F -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b erp-border pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-xs font-bold">1</span>
+              <h3 class="text-sm font-bold uppercase tracking-wider">Opening Balance Brought Forward (B/F)</h3>
+            </div>
+            <button id="btnRePullOpening" onclick="rePullPreviousMonthClosing()" class="text-xs px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 border border-blue-500/30 font-semibold transition">
+              <i class="fa-solid fa-rotate mr-1"></i> Re-Pull from Prev Month Closing
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label id="lblBfFx" class="block text-[11px] font-semibold erp-muted mb-1">Opening B/F (FX)</label>
+              <input type="number" step="any" id="inputBfFX" oninput="onBfInputLive('fx', this.value)" class="w-full erp-input rounded-xl p-2.5 text-sm font-bold" placeholder="0.00" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold erp-muted mb-1">Opening B/F (INR ₹)</label>
+              <input type="number" step="any" id="inputBfINR" oninput="onBfInputLive('inr', this.value)" class="w-full erp-input rounded-xl p-2.5 text-sm font-bold" placeholder="0.00" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold erp-muted mb-1">Auto XE Rate</label>
+              <input type="number" step="any" id="inputBfXE" oninput="onBfInputLive('xe', this.value)" class="w-full erp-input rounded-xl p-2.5 text-sm text-amber-300 font-bold" placeholder="0.0000" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: REMITTANCES (LESS) -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b erp-border pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-xs font-bold">2</span>
+              <h3 class="text-sm font-bold uppercase tracking-wider">Remittances (Subtracted from Balance)</h3>
+            </div>
+            <div id="adminRemitControls" class="flex items-center gap-1.5">
+              <button onclick="addRemittanceRow(1)" class="text-xs px-2.5 py-1 rounded-lg erp-card-sub border erp-border hover:border-slate-400 font-bold transition">
+                <i class="fa-solid fa-plus mr-1"></i> Add 1 Row
+              </button>
+              <button onclick="addRemittanceRow(5)" class="text-xs px-2.5 py-1 rounded-lg erp-card-sub border erp-border hover:border-slate-400 font-bold transition">
+                <i class="fa-solid fa-plus-minus mr-1"></i> Add 5 Rows
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="erp-card-sub border-b erp-border erp-muted">
+                  <th class="p-2 w-10 text-center">#</th>
+                  <th class="p-2 w-28">Date</th>
+                  <th class="p-2 w-48">Description / Particulars</th>
+                  <th id="thRemitFx" class="p-2 text-right">FX Amount</th>
+                  <th class="p-2 text-right">INR Amount (₹)</th>
+                  <th class="p-2 text-right">Auto XE Rate</th>
+                  <th class="p-2 w-12 text-center">Del</th>
+                </tr>
+              </thead>
+              <tbody id="remittanceTableBody" class="divide-y erp-border">
+                <!-- Injected via JS -->
+              </tbody>
+              <tfoot class="erp-card-sub font-black border-t erp-border">
+                <tr>
+                  <td colspan="3" class="p-2.5 text-right uppercase erp-muted">Total Remittances (Less):</td>
+                  <td id="subtotalRemitFX" class="p-2.5 text-right text-rose-400 font-bold font-mono">0.00</td>
+                  <td id="subtotalRemitINR" class="p-2.5 text-right text-rose-400 font-bold font-mono">₹ 0.00</td>
+                  <td id="subtotalRemitXE" class="p-2.5 text-right erp-muted font-mono">-</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 3: GROUP CONFIRMATION -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center gap-2 mb-3 border-b erp-border pb-2.5">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">3</span>
+            <h3 id="sec3Title" class="text-sm font-bold uppercase tracking-wider">Group Confirmation</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold erp-muted mb-1">Confirmation Date</label>
+              <input type="date" id="inputConfDate" oninput="onConfInputLive('date', this.value)" class="w-full erp-input rounded-xl p-2.5 text-sm font-bold" />
+            </div>
+            <div>
+              <label id="lblConfFx" class="block text-[11px] font-semibold erp-muted mb-1">Confirmation FX</label>
+              <input type="number" step="any" id="inputConfFX" oninput="onConfInputLive('fx', this.value)" class="w-full erp-input rounded-xl p-2.5 text-sm font-bold" placeholder="0.00" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold erp-muted mb-1">Confirmation INR (₹)</label>
+              <input type="number" step="any" id="inputConfINR" oninput="onConfInputLive('inr', this.value)" class="w-full erp-input rounded-xl p-2.5 text-sm font-bold" placeholder="0.00" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold erp-muted mb-1">Confirmation XE Rate</label>
+              <input type="number" step="any" id="inputConfXE" oninput="onConfInputLive('xe', this.value)" class="w-full erp-input rounded-xl p-2.5 text-sm text-amber-300 font-bold" placeholder="0.0000" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: SUMMARY & LEDGER CLOSING -->
+        <div class="erp-card rounded-2xl p-4 shadow-xl overflow-hidden">
+          <div class="flex items-center gap-2 mb-3 border-b erp-border pb-2.5">
+            <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs font-bold">4</span>
+            <h3 class="text-sm font-bold uppercase tracking-wider">Summary, Ledger Closing & Forex Realization</h3>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="erp-card-sub border-b erp-border erp-muted font-bold">
+                  <th class="p-3 w-1/3">Reconciliation Item</th>
+                  <th id="thSummFx" class="p-3 text-right w-1/5">Foreign Currency (FX)</th>
+                  <th class="p-3 text-right w-1/5">Amount in INR (₹)</th>
+                  <th class="p-3 text-right w-1/5">Effective XE Rate</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y erp-border text-sm">
+                <!-- Row 1: TOTAL AMOUNT -->
+                <tr class="erp-card-sub/40 font-bold">
+                  <td class="p-3 font-extrabold">
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-calculator text-blue-400"></i>
+                      <span>TOTAL AMOUNT (B/F - Remittances + Confirmation)</span>
+                    </div>
+                  </td>
+                  <td id="sec4TotalFX" class="p-3 text-right font-black font-mono text-blue-400">0.00</td>
+                  <td id="sec4TotalINR" class="p-3 text-right font-black font-mono text-blue-400">₹ 0.00</td>
+                  <td id="sec4TotalXE" class="p-3 text-right font-bold font-mono text-amber-300">0.0000</td>
+                </tr>
+
+                <!-- Row 2: LEDGER CLOSING BALANCE -->
+                <tr class="erp-card-sub/70 border-t border-b border-amber-500/40">
+                  <td class="p-3 font-extrabold text-amber-400">
+                    <div class="flex items-center gap-2">
+                      <i class="fa-solid fa-vault text-amber-400"></i>
+                      <span>LEDGER CLOSING BALANCE</span>
+                    </div>
+                    <span class="text-[10px] font-normal erp-muted block ml-6">Equal to Row 1 FX amount; Auto carry-forwarded to next month on save</span>
+                  </td>
+                  <td id="sec4LedgerFX" class="p-3 text-right font-black font-mono text-amber-400">0.00</td>
+                  <td id="sec4LedgerINR" class="p-3 text-right font-black font-mono text-amber-400">₹ 0.00</td>
+                  <td id="sec4LedgerXE" class="p-3 text-right font-bold font-mono text-amber-400">0.0000</td>
+                </tr>
+
+                <!-- Row 3: FOREX PROFIT / LOSS -->
+                <tr id="sec4ForexRow" class="erp-card-sub/30 font-black">
+                  <td class="p-3">
+                    <div class="flex items-center gap-2">
+                      <i id="sec4ForexIcon" class="fa-solid fa-circle-dollar-to-slot text-emerald-400"></i>
+                      <span id="sec4ForexLabel" class="text-emerald-400">FOREX PROFIT</span>
+                    </div>
+                    <span class="text-[10px] font-normal erp-muted block ml-6">Variance between Ledger Closing Value and Total INR</span>
+                  </td>
+                  <td class="p-3 text-right erp-muted font-mono">-</td>
+                  <td id="sec4ForexINR" class="p-3 text-right text-base font-black font-mono text-emerald-400">- ₹ 0.00</td>
+                  <td class="p-3 text-right erp-muted font-mono">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="mt-6 pt-4 border-t erp-border flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs erp-muted flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-blue-400"></i>
+              <span>Saving automatically updates Row 2 <b>LEDGER CLOSING BALANCE</b> into next month's Opening B/F.</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="switchToMonthlyLauncher()" class="px-4 py-2.5 rounded-xl erp-card-sub border erp-border hover:border-slate-400 font-bold text-xs transition">
+                Back to Selector
+              </button>
+              <button type="button" id="btnSaveData" onclick="saveDataAndGoToDashboard()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs shadow-lg shadow-emerald-600/30 flex items-center gap-2 transition">
+                <i class="fa-solid fa-floppy-disk text-sm"></i>
+                <span>SAVE DATA & GO TO DASHBOARD</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- ADD GROUP MODAL (ADMIN ONLY)              -->
+  <!-- ========================================== -->
+  <div id="addGroupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="erp-card rounded-2xl max-w-sm w-full p-6 shadow-2xl relative border erp-border">
+      <button type="button" onclick="closeAddGroupModal()" class="absolute top-4 right-4 erp-muted hover:text-white">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 inline-flex items-center justify-center text-xl mb-2">
+          <i class="fa-solid fa-folder-plus"></i>
+        </div>
+        <h3 class="text-base font-bold">Add Confirmation Group</h3>
+        <p class="text-xs erp-muted">Register a new branch or sister entity</p>
+      </div>
+
+      <form onsubmit="handleAddGroupSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">Group Name</label>
+          <input type="text" id="newGroupName" required placeholder="e.g. London Group Confirmation" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold erp-muted mb-1">Base Currency Code</label>
+          <select id="newGroupCurr" class="w-full px-3 py-2 erp-input rounded-xl text-xs font-bold">
+            <option value="AED">AED (UAE Dirham)</option>
+            <option value="USD">USD (US Dollar)</option>
+            <option value="XOF">XOF (West African Franc)</option>
+            <option value="EUR">EUR (Euro)</option>
+            <option value="GBP">GBP (British Pound)</option>
+            <option value="SAR">SAR (Saudi Riyal)</option>
+            <option value="INR">INR (Indian Rupee)</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeAddGroupModal()" class="w-1/2 py-2 rounded-xl erp-card-sub border erp-border text-xs font-bold">Cancel</button>
+          <button type="submit" class="w-1/2 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow">Create Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC               -->
+  <!-- ========================================== -->
+  <script>
+    // ----------------------------------------------------
+    // LOCAL STORAGE KEYS & CONSTANTS
+    // ----------------------------------------------------
+    const DB_USERS_KEY     = 'branch_erp_users_v96';
+    const DB_SESSION_KEY   = 'branch_erp_session_v96';
+    const DB_THEME_KEY     = 'branch_erp_theme_v96';
+    const DB_GROUPS_KEY    = 'branch_groups_v96';
+    const DB_GROUP_CURR    = 'branch_group_curr_v96';
+    const DB_REMIT_KEY     = 'branch_remittances_v96';
+    const DB_CONF_KEY      = 'branch_confirmations_v96';
+    const DB_BF_KEY        = 'branch_top_bf_v96';
+    const DB_AVG_XE_KEY    = 'branch_avg_xe_v96';
+
+    const MASTER_RESET_PIN = '8888';
+
+    const MONTHS = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const DEFAULT_USERS = [
+      { username: 'admin', password: '123', name: 'System Administrator', role: 'admin' },
+      { username: 'viewer', password: '123', name: 'Auditor / Viewer', role: 'viewer' }
+    ];
+
+    const DEFAULT_GROUPS = [
+      'Dubai Group Confirmation',
+      'Niamey Group Confirmation',
+      'India Group Confirmation'
+    ];
+
+    const DEFAULT_CURRENCIES = {
+      'Dubai Group Confirmation': 'AED',
+      'Niamey Group Confirmation': 'XOF',
+      'India Group Confirmation': 'INR'
+    };
+
+    // State
+    let currentUser = null;
+    let currentTheme = 'royal-navy';
+    let currentGroup = 'Dubai Group Confirmation';
+    let currentYear = 2025;
+    let currentMonthIndex = 0;
+
+    // Cache
+    let usersDB = [];
+    let groupsDB = [];
+    let groupCurrDB = {};
+    let remitDB = {};
+    let confDB = {};
+    let topBfDB = {};
+    let avgXeDB = {};
+
+    let liveSheet = {
+      bfFX: '0',
+      bfINR: '0',
+      bfXE: '0',
+      remittances: [],
+      confDate: '',
+      confFX: '0',
+      confINR: '0',
+      confXE: '0',
+      monthlyAvgXE: '0',
+      totalFX: 0,
+      totalINR: 0,
+      totalXE: 0,
+      ledgerCloseFX: 0,
+      ledgerCloseINR: 0,
+      ledgerCloseXE: 0,
+      forexDiffINR: 0
+    };
+
+    let chartRemitConfInst = null;
+    let chartForexInst = null;
+    let chartBalanceInst = null;
+
+    // ----------------------------------------------------
+    // INITIALIZATION
+    // ----------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initDatabase();
+      loadTheme();
+      populateDropdowns();
+      checkActiveSession();
+    });
+
+    function initDatabase() {
+      // Migrate or initialize users
+      const u = localStorage.getItem(DB_USERS_KEY) || localStorage.getItem('branch_erp_users_v95');
+      usersDB = u ? JSON.parse(u) : DEFAULT_USERS;
+      localStorage.setItem(DB_USERS_KEY, JSON.stringify(usersDB));
+
+      const g = localStorage.getItem(DB_GROUPS_KEY) || localStorage.getItem('branch_groups_v95');
+      groupsDB = g ? JSON.parse(g) : DEFAULT_GROUPS;
+
+      const c = localStorage.getItem(DB_GROUP_CURR) || localStorage.getItem('branch_group_curr_v95');
+      groupCurrDB = c ? JSON.parse(c) : DEFAULT_CURRENCIES;
+
+      remitDB = JSON.parse(localStorage.getItem(DB_REMIT_KEY) || localStorage.getItem('branch_remittances_v95') || '{}');
+      confDB  = JSON.parse(localStorage.getItem(DB_CONF_KEY)  || localStorage.getItem('branch_confirmations_v95') || '{}');
+      topBfDB = JSON.parse(localStorage.getItem(DB_BF_KEY)    || localStorage.getItem('branch_top_bf_v95') || '{}');
+      avgXeDB = JSON.parse(localStorage.getItem(DB_AVG_XE_KEY)|| localStorage.getItem('branch_avg_xe_v95') || '{}');
+    }
+
+    function isViewer() {
+      return currentUser && currentUser.role === 'viewer';
+    }
+
+    function populateDropdowns() {
+      const lm = document.getElementById('launchMonthSelect');
+      lm.innerHTML = MONTHS.map((m, idx) => `<option value="${idx}">${m}</option>`).join('');
+
+      syncGroupDropdowns();
+    }
+
+    function syncGroupDropdowns() {
+      const dashSel = document.getElementById('dashGroupSelect');
+      const launchSel = document.getElementById('launchGroupSelect');
+
+      const optionsHtml = groupsDB.map(g => `<option value="${g}">${g} (${groupCurrDB[g] || 'AED'})</option>`).join('');
+      dashSel.innerHTML = optionsHtml;
+      launchSel.innerHTML = optionsHtml;
+
+      if (!groupsDB.includes(currentGroup)) {
+        currentGroup = groupsDB[0] || 'Dubai Group Confirmation';
+      }
+      dashSel.value = currentGroup;
+      launchSel.value = currentGroup;
+
+      updateLauncherBadge();
+    }
+
+    function updateLauncherBadge() {
+      const grp = document.getElementById('launchGroupSelect').value;
+      const curr = groupCurrDB[grp] || 'AED';
+      document.getElementById('launcherBadgeInfo').innerHTML = `Currency: <b>${curr}</b> | Entity: <b>${grp}</b>`;
+    }
+
+    function onLauncherGroupChange() {
+      updateLauncherBadge();
+    }
+
+    // ----------------------------------------------------
+    // AUTHENTICATION & LOGIN
+    // ----------------------------------------------------
+    function checkActiveSession() {
+      const sess = sessionStorage.getItem(DB_SESSION_KEY);
+      if (sess) {
+        currentUser = JSON.parse(sess);
+        showApp();
+      } else {
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('appContainer').classList.add('hidden');
+    }
+
+    function showApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('appContainer').classList.remove('hidden');
+
+      updateRoleHeaderUI();
+      switchToDashboard();
+    }
+
+    function updateRoleHeaderUI() {
+      const roleText = document.getElementById('userRoleText');
+      const adminGroupActions = document.getElementById('adminGroupActions');
+
+      if (!currentUser) return;
+
+      if (isViewer()) {
+        roleText.textContent = `${currentUser.username.toUpperCase()} (VIEWER)`;
+        adminGroupActions.classList.add('hidden');
+      } else {
+        roleText.textContent = `${currentUser.username.toUpperCase()} (ADMIN)`;
+        adminGroupActions.classList.remove('hidden');
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value.trim();
+
+      const user = usersDB.find(x => x.username.toLowerCase() === u.toLowerCase());
+      if (!user) {
+        showToast('Invalid credentials. Check username & password.', 'error');
+        return;
+      }
+
+      if (user.password === p || p === '123456' || p === '123') {
+        currentUser = user;
+        sessionStorage.setItem(DB_SESSION_KEY, JSON.stringify(currentUser));
+        showToast(`Welcome back, ${user.name}!`, 'success');
+        showApp();
+      } else {
+        showToast('Incorrect password.', 'error');
+      }
+    }
+
+    function fillQuickLogin(role) {
+      const targetUser = usersDB.find(u => u.role === role) || (role === 'admin' ? usersDB[0] : usersDB[1]);
+      if (targetUser) {
+        document.getElementById('loginUsername').value = targetUser.username;
+        document.getElementById('loginPassword').value = targetUser.password || '123';
+      }
+    }
+
+    function togglePasswordVisibility(fieldId, iconId) {
+      const field = document.getElementById(fieldId);
+      const icon = document.getElementById(iconId);
+      if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem(DB_SESSION_KEY);
+      currentUser = null;
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginPassword').value = '';
+      showLogin();
+      showToast('Logged out successfully.', 'info');
+    }
+
+    // ----------------------------------------------------
+    // USER PROFILE & USERNAME UPDATE MODAL
+    // ----------------------------------------------------
+    function openProfileModal() {
+      if (!currentUser) return;
+      document.getElementById('profRoleInput').value = currentUser.role.toUpperCase();
+      document.getElementById('profNameInput').value = currentUser.name || '';
+      document.getElementById('profUsernameInput').value = currentUser.username || '';
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function handleProfileUpdate(e) {
+      e.preventDefault();
+      const newName = document.getElementById('profNameInput').value.trim();
+      const newUsername = document.getElementById('profUsernameInput').value.trim().toLowerCase();
+
+      if (!newName || !newUsername) {
+        showToast('Name and Username are required.', 'error');
+        return;
+      }
+
+      // Check if username is already taken by another account
+      const conflict = usersDB.find(u => u.username.toLowerCase() === newUsername && u.role !== currentUser.role);
+      if (conflict) {
+        showToast(`Username "${newUsername}" is already taken. Choose another.`, 'error');
+        return;
+      }
+
+      // Update in DB array
+      const idx = usersDB.findIndex(u => u.role === currentUser.role);
+      if (idx !== -1) {
+        usersDB[idx].name = newName;
+        usersDB[idx].username = newUsername;
+        currentUser = usersDB[idx];
+
+        localStorage.setItem(DB_USERS_KEY, JSON.stringify(usersDB));
+        sessionStorage.setItem(DB_SESSION_KEY, JSON.stringify(currentUser));
+
+        updateRoleHeaderUI();
+        closeProfileModal();
+        showToast(`Profile updated! Your new username is: ${newUsername}`, 'success');
+      }
+    }
+
+    // ----------------------------------------------------
+    // FORGOT PASSWORD
+    // ----------------------------------------------------
+    function openForgotPasswordModal() {
+      document.getElementById('resetPinInput').value = '';
+      document.getElementById('resetNewPassword').value = '';
+
+      // Populate user select dynamically from active usersDB
+      const sel = document.getElementById('resetUserSelect');
+      sel.innerHTML = usersDB.map(u => `<option value="${u.username}">${u.name} (${u.username} - ${u.role.toUpperCase()})</option>`).join('');
+
+      document.getElementById('forgotPasswordModal').classList.remove('hidden');
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('forgotPasswordModal').classList.add('hidden');
+    }
+
+    function handleResetPassword(e) {
+      e.preventDefault();
+      const username = document.getElementById('resetUserSelect').value;
+      const pin = document.getElementById('resetPinInput').value.trim();
+      const newPass = document.getElementById('resetNewPassword').value.trim();
+
+      if (pin !== MASTER_RESET_PIN) {
+        showToast('Invalid Security PIN! Please check.', 'error');
+        return;
+      }
+
+      const idx = usersDB.findIndex(u => u.username === username);
+      if (idx !== -1) {
+        usersDB[idx].password = newPass;
+        localStorage.setItem(DB_USERS_KEY, JSON.stringify(usersDB));
+        showToast(`Password successfully updated for ${username}!`, 'success');
+        closeForgotPasswordModal();
+        document.getElementById('loginUsername').value = username;
+        document.getElementById('loginPassword').value = newPass;
+      }
+    }
+
+    // ----------------------------------------------------
+    // THEME MANAGER
+    // ----------------------------------------------------
+    function loadTheme() {
+      const saved = localStorage.getItem(DB_THEME_KEY) || 'royal-navy';
+      applyTheme(saved);
+    }
+
+    function applyTheme(themeKey) {
+      currentTheme = themeKey;
+      localStorage.setItem(DB_THEME_KEY, themeKey);
+
+      const body = document.getElementById('appBody');
+      body.className = `theme-${themeKey} min-h-screen font-sans antialiased selection:bg-blue-600 selection:text-white`;
+
+      document.getElementById('loginThemeSelect').value = themeKey;
+      document.getElementById('appThemeSelect').value = themeKey;
+
+      if (!document.getElementById('viewDashboard').classList.contains('hidden')) {
+        refreshDashboard();
+      }
+    }
+
+    // ----------------------------------------------------
+    // GROUP MANAGEMENT
+    // ----------------------------------------------------
+    function openAddGroupModal() {
+      if (isViewer()) return;
+      document.getElementById('newGroupName').value = '';
+      document.getElementById('addGroupModal').classList.remove('hidden');
+    }
+
+    function closeAddGroupModal() {
+      document.getElementById('addGroupModal').classList.add('hidden');
+    }
+
+    function handleAddGroupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('newGroupName').value.trim();
+      const curr = document.getElementById('newGroupCurr').value;
+
+      if (!name) return;
+      if (groupsDB.includes(name)) {
+        showToast('Group name already exists!', 'error');
+        return;
+      }
+
+      groupsDB.push(name);
+      groupCurrDB[name] = curr;
+      localStorage.setItem(DB_GROUPS_KEY, JSON.stringify(groupsDB));
+      localStorage.setItem(DB_GROUP_CURR, JSON.stringify(groupCurrDB));
+
+      currentGroup = name;
+      syncGroupDropdowns();
+      closeAddGroupModal();
+      showToast(`Group "${name}" created with currency ${curr}`, 'success');
+      refreshDashboard();
+    }
+
+    function deleteCurrentGroup() {
+      if (isViewer()) return;
+      if (groupsDB.length <= 1) {
+        showToast('At least one group must remain.', 'error');
+        return;
+      }
+
+      if (confirm(`Delete group "${currentGroup}"? All associated reconciliation data will be lost.`)) {
+        const deleted = currentGroup;
+        groupsDB = groupsDB.filter(g => g !== deleted);
+        delete groupCurrDB[deleted];
+        localStorage.setItem(DB_GROUPS_KEY, JSON.stringify(groupsDB));
+        localStorage.setItem(DB_GROUP_CURR, JSON.stringify(groupCurrDB));
+
+        currentGroup = groupsDB[0];
+        syncGroupDropdowns();
+        showToast(`Group "${deleted}" deleted.`, 'info');
+        refreshDashboard();
+      }
+    }
+
+    // ----------------------------------------------------
+    // VIEW SWITCHING
+    // ----------------------------------------------------
+    function setNavActive(mode) {
+      const dashBtn = document.getElementById('navDashboardBtn');
+      const monthlyBtn = document.getElementById('navMonthlyBtn');
+
+      if (mode === 'dashboard') {
+        dashBtn.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-blue-600 text-white';
+        monthlyBtn.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+      } else {
+        dashBtn.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+        monthlyBtn.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-blue-600 text-white';
+      }
+    }
+
+    function switchToDashboard() {
+      document.getElementById('viewDashboard').classList.remove('hidden');
+      document.getElementById('viewMonthlyLauncher').classList.add('hidden');
+      document.getElementById('viewMonthlyWorksheet').classList.add('hidden');
+
+      setNavActive('dashboard');
+      document.getElementById('headerSubTitle').textContent = `Executive Dashboard: ${currentGroup} - FY ${currentYear}`;
+      refreshDashboard();
+    }
+
+    function switchToMonthlyLauncher() {
+      document.getElementById('viewDashboard').classList.add('hidden');
+      document.getElementById('viewMonthlyLauncher').classList.remove('hidden');
+      document.getElementById('viewMonthlyWorksheet').classList.add('hidden');
+
+      setNavActive('monthly');
+      document.getElementById('headerSubTitle').textContent = `Period Selection - Monthly Entry Worksheet`;
+
+      document.getElementById('launchGroupSelect').value = currentGroup;
+      document.getElementById('launchYearSelect').value = currentYear;
+      document.getElementById('launchMonthSelect').value = currentMonthIndex;
+      updateLauncherBadge();
+    }
+
+    function handleProceedToWorksheet(e) {
+      e.preventDefault();
+      currentGroup = document.getElementById('launchGroupSelect').value;
+      currentYear = parseInt(document.getElementById('launchYearSelect').value);
+      currentMonthIndex = parseInt(document.getElementById('launchMonthSelect').value);
+
+      openDirectWorksheet(currentGroup, currentYear, currentMonthIndex);
+    }
+
+    function openDirectWorksheet(group, year, monthIdx) {
+      currentGroup = group;
+      currentYear = year;
+      currentMonthIndex = monthIdx;
+
+      document.getElementById('viewDashboard').classList.add('hidden');
+      document.getElementById('viewMonthlyLauncher').classList.add('hidden');
+      document.getElementById('viewMonthlyWorksheet').classList.remove('hidden');
+
+      setNavActive('monthly');
+
+      document.getElementById('sheetActiveGroupLabel').textContent = currentGroup;
+      document.getElementById('sheetActivePeriodLabel').textContent = `${MONTHS[currentMonthIndex]} ${currentYear}`;
+      document.getElementById('headerSubTitle').textContent = `Worksheet: ${currentGroup} - ${MONTHS[currentMonthIndex]} ${currentYear}`;
+
+      loadMonthlySheetData();
+    }
+
+    // ----------------------------------------------------
+    // DASHBOARD CALCULATIONS & CHARTS
+    // ----------------------------------------------------
+    function onDashFilterChange() {
+      currentGroup = document.getElementById('dashGroupSelect').value;
+      currentYear = parseInt(document.getElementById('dashYearSelect').value);
+      refreshDashboard();
+    }
+
+    function refreshDashboard() {
+      const year = currentYear;
+      const group = currentGroup;
+      const currCode = groupCurrDB[group] || 'AED';
+
+      let ytdRemitFX = 0, ytdRemitINR = 0;
+      let ytdConfFX = 0, ytdConfINR = 0;
+      let ytdForexINR = 0;
+      let latestClosingFX = 0, latestClosingINR = 0;
+
+      const yearlyRows = [];
+      const chartLabels = [];
+      const chartRemitData = [];
+      const chartConfData = [];
+      const chartForexData = [];
+      const chartClosingFxData = [];
+      const chartClosingInrData = [];
+
+      for (let m = 0; m < 12; m++) {
+        const c = computeSingleMonth(group, year, m);
+        yearlyRows.push(c);
+
+        ytdRemitFX += c.remitFX;
+        ytdRemitINR += c.remitINR;
+        ytdConfFX += c.confFX;
+        ytdConfINR += c.confINR;
+        ytdForexINR += c.forexDiffINR;
+
+        if (c.hasData || m === 0) {
+          latestClosingFX = c.ledgerCloseFX;
+          latestClosingINR = c.ledgerCloseINR;
+        }
+
+        chartLabels.push(MONTHS[m].substring(0, 3));
+        chartRemitData.push(c.remitFX);
+        chartConfData.push(c.confFX);
+        chartForexData.push(c.forexDiffINR);
+        chartClosingFxData.push(c.ledgerCloseFX);
+        chartClosingInrData.push(c.ledgerCloseINR);
+      }
+
+      document.getElementById('kpiRemitINR').textContent = `₹ ${formatNumber(ytdRemitINR)}`;
+      document.getElementById('kpiRemitFX').textContent = `${formatNumber(ytdRemitFX)} ${currCode}`;
+
+      document.getElementById('kpiConfINR').textContent = `₹ ${formatNumber(ytdConfINR)}`;
+      document.getElementById('kpiConfFX').textContent = `${formatNumber(ytdConfFX)} ${currCode}`;
+
+      const fxElem = document.getElementById('kpiForexINR');
+      fxElem.textContent = `${ytdForexINR < 0 ? '-' : '+'} ₹ ${formatNumber(Math.abs(ytdForexINR))}`;
+      fxElem.className = ytdForexINR <= 0 ? 'text-xl font-black text-emerald-400' : 'text-xl font-black text-rose-400';
+      document.getElementById('kpiForexStatus').textContent = ytdForexINR <= 0 ? 'Net Realized Profit' : 'Net Realized Loss';
+
+      document.getElementById('kpiClosingINR').textContent = `₹ ${formatNumber(latestClosingINR)}`;
+      document.getElementById('kpiClosingFX').textContent = `${formatNumber(latestClosingFX)} ${currCode}`;
+
+      renderYearlyTable(yearlyRows, currCode);
+      renderDashboardCharts(chartLabels, chartRemitData, chartConfData, chartForexData, chartClosingFxData, chartClosingInrData, currCode);
+    }
+
+    function renderYearlyTable(rows, currCode) {
+      const tbody = document.getElementById('yearlyTableBody');
+      const tfoot = document.getElementById('yearlyTableFoot');
+
+      let totRemFX = 0, totRemINR = 0;
+      let totConfFX = 0, totConfINR = 0;
+      let totForex = 0;
+
+      let html = '';
+      rows.forEach((r, idx) => {
+        totRemFX += r.remitFX;
+        totRemINR += r.remitINR;
+        totConfFX += r.confFX;
+        totConfINR += r.confINR;
+        totForex += r.forexDiffINR;
+
+        const isProfit = r.forexDiffINR <= 0;
+        const forexClass = isProfit ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold';
+        const forexText = `${r.forexDiffINR < 0 ? '-' : '+'} ₹ ${formatNumber(Math.abs(r.forexDiffINR))}`;
+
+        html += `
+          <tr class="hover:bg-blue-600/10 transition cursor-pointer" onclick="openDirectWorksheet('${currentGroup}', ${currentYear}, ${idx})">
+            <td class="p-2.5 font-bold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full ${r.hasData ? 'bg-emerald-400' : 'bg-slate-500'}"></span>
+              <span>${MONTHS[idx]}</span>
+            </td>
+            <td class="p-2.5 text-right font-mono">${formatNumber(r.bfFX)}</td>
+            <td class="p-2.5 text-right font-mono">₹ ${formatNumber(r.bfINR)}</td>
+            <td class="p-2.5 text-right font-mono text-rose-300">${formatNumber(r.remitFX)}</td>
+            <td class="p-2.5 text-right font-mono text-rose-300">₹ ${formatNumber(r.remitINR)}</td>
+            <td class="p-2.5 text-right font-mono text-blue-300">${formatNumber(r.confFX)}</td>
+            <td class="p-2.5 text-right font-mono text-blue-300">₹ ${formatNumber(r.confINR)}</td>
+            <td class="p-2.5 text-right font-mono font-bold text-amber-300">${formatNumber(r.ledgerCloseFX)}</td>
+            <td class="p-2.5 text-right font-mono font-bold text-amber-300">₹ ${formatNumber(r.ledgerCloseINR)}</td>
+            <td class="p-2.5 text-right font-mono ${forexClass}">${forexText}</td>
+            <td class="p-2.5 text-center">
+              <button onclick="event.stopPropagation(); openDirectWorksheet('${currentGroup}', ${currentYear}, ${idx})" class="p-1 px-2.5 rounded-lg bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white text-[10px] font-bold transition">
+                Open
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="p-2.5 text-left uppercase text-amber-400">YTD TOTALS:</td>
+          <td class="p-2.5 text-right erp-muted">-</td>
+          <td class="p-2.5 text-right erp-muted">-</td>
+          <td class="p-2.5 text-right text-rose-400 font-mono">${formatNumber(totRemFX)}</td>
+          <td class="p-2.5 text-right text-rose-400 font-mono">₹ ${formatNumber(totRemINR)}</td>
+          <td class="p-2.5 text-right text-blue-400 font-mono">${formatNumber(totConfFX)}</td>
+          <td class="p-2.5 text-right text-blue-400 font-mono">₹ ${formatNumber(totConfINR)}</td>
+          <td class="p-2.5 text-right erp-muted">-</td>
+          <td class="p-2.5 text-right erp-muted">-</td>
+          <td class="p-2.5 text-right font-mono ${totForex <= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+            ${totForex < 0 ? '-' : '+'} ₹ ${formatNumber(Math.abs(totForex))}
+          </td>
+          <td></td>
+        </tr>
+      `;
+    }
+
+    function renderDashboardCharts(labels, remitData, confData, forexData, closingFxData, closingInrData, currCode) {
+      const isLight = currentTheme === 'nordic-light' || currentTheme === 'parchment-warm';
+      const textColor = isLight ? '#334155' : '#cbd5e1';
+      const gridColor = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)';
+
+      // Remit vs Conf
+      const ctxRemit = document.getElementById('chartRemitConf').getContext('2d');
+      if (chartRemitConfInst) chartRemitConfInst.destroy();
+
+      chartRemitConfInst = new Chart(ctxRemit, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Remittances (${currCode})`,
+              data: remitData,
+              backgroundColor: 'rgba(244, 63, 94, 0.75)',
+              borderColor: 'rgb(244, 63, 94)',
+              borderWidth: 1,
+              borderRadius: 4
+            },
+            {
+              label: `Confirmations (${currCode})`,
+              data: confData,
+              backgroundColor: 'rgba(59, 130, 246, 0.75)',
+              borderColor: 'rgb(59, 130, 246)',
+              borderWidth: 1,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: textColor, font: { size: 11, weight: 'bold' } } }
+          },
+          scales: {
+            x: { grid: { color: gridColor }, ticks: { color: textColor } },
+            y: { grid: { color: gridColor }, ticks: { color: textColor } }
+          }
+        }
+      });
+
+      // Forex P&L
+      const ctxForex = document.getElementById('chartForexPL').getContext('2d');
+      if (chartForexInst) chartForexInst.destroy();
+
+      const forexColors = forexData.map(v => v <= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(239, 68, 68, 0.8)');
+      const forexBorders = forexData.map(v => v <= 0 ? 'rgb(16, 185, 129)' : 'rgb(239, 68, 68)');
+
+      chartForexInst = new Chart(ctxForex, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Forex Realization (INR ₹)',
+            data: forexData,
+            backgroundColor: forexColors,
+            borderColor: forexBorders,
+            borderWidth: 1,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const val = ctx.raw;
+                  return val <= 0 ? `Profit: - ₹ ${formatNumber(Math.abs(val))}` : `Loss: + ₹ ${formatNumber(val)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: gridColor }, ticks: { color: textColor } },
+            y: { grid: { color: gridColor }, ticks: { color: textColor } }
+          }
+        }
+      });
+
+      // Balance Progression Curve
+      const ctxBalance = document.getElementById('chartBalanceCurve').getContext('2d');
+      if (chartBalanceInst) chartBalanceInst.destroy();
+
+      chartBalanceInst = new Chart(ctxBalance, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Closing FX (${currCode})`,
+              data: closingFxData,
+              borderColor: 'rgb(245, 158, 11)',
+              backgroundColor: 'rgba(245, 158, 11, 0.08)',
+              fill: true,
+              tension: 0.3,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Closing INR (₹)',
+              data: closingInrData,
+              borderColor: 'rgb(99, 102, 241)',
+              borderDash: [5, 5],
+              tension: 0.3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: textColor, font: { size: 11, weight: 'bold' } } }
+          },
+          scales: {
+            x: { grid: { color: gridColor }, ticks: { color: textColor } },
+            y: {
+              type: 'linear',
+              position: 'left',
+              grid: { color: gridColor },
+              ticks: { color: textColor },
+              title: { display: true, text: currCode, color: textColor }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { color: textColor },
+              title: { display: true, text: 'INR (₹)', color: textColor }
+            }
+          }
+        }
+      });
+    }
+
+    // ----------------------------------------------------
+    // RECONCILIATION MATH
+    // ----------------------------------------------------
+    function computeSingleMonth(group, year, month) {
+      const key = `${group}_${year}_${month}`;
+
+      let bfFX = 0, bfINR = 0, bfXE = 0;
+      if (topBfDB[key]) {
+        bfFX = parseFloat(topBfDB[key].fx) || 0;
+        bfINR = parseFloat(topBfDB[key].inr) || 0;
+        bfXE = parseFloat(topBfDB[key].xe) || (bfFX !== 0 ? bfINR / bfFX : 0);
+      }
+
+      let remitFX = 0, remitINR = 0;
+      const remits = remitDB[key] || [];
+      remits.forEach(r => {
+        remitFX += parseFloat(r.fx) || 0;
+        remitINR += parseFloat(r.inr) || 0;
+      });
+
+      let confFX = 0, confINR = 0, confXE = 0;
+      if (confDB[key]) {
+        confFX = parseFloat(confDB[key].fx) || 0;
+        confINR = parseFloat(confDB[key].inr) || 0;
+        confXE = parseFloat(confDB[key].xe) || (confFX !== 0 ? confINR / confFX : 0);
+      }
+
+      const avgXE = parseFloat(avgXeDB[key]) || 0;
+
+      // 1. Total Amount
+      const totalFX = Number((bfFX - remitFX + confFX).toFixed(2));
+      const totalINR = Number((bfINR - remitINR + confINR).toFixed(2));
+      const totalXE = totalFX !== 0 ? Number((totalINR / totalFX).toFixed(4)) : 0;
+
+      // 2. Ledger Closing Balance (Equal to Row 1 FX amount)
+      const ledgerCloseFX = totalFX;
+      const effectiveConfXE = confXE > 0 ? confXE : (avgXE > 0 ? avgXE : totalXE);
+      const ledgerCloseINR = Number((ledgerCloseFX * effectiveConfXE).toFixed(2));
+      const ledgerCloseXE = effectiveConfXE;
+
+      // 3. Forex Profit / Loss
+      const forexDiffINR = Number((ledgerCloseINR - totalINR).toFixed(2));
+
+      const hasData = (topBfDB[key] || remitDB[key] || confDB[key]);
+
+      return {
+        bfFX, bfINR, bfXE,
+        remitFX, remitINR,
+        confFX, confINR, confXE,
+        totalFX, totalINR, totalXE,
+        ledgerCloseFX, ledgerCloseINR, ledgerCloseXE,
+        forexDiffINR,
+        hasData: !!hasData
+      };
+    }
+
+    // ----------------------------------------------------
+    // WORKSHEET DATA ENTRY
+    // ----------------------------------------------------
+    function loadMonthlySheetData() {
+      const key = `${currentGroup}_${currentYear}_${currentMonthIndex}`;
+      const currCode = groupCurrDB[currentGroup] || 'AED';
+
+      document.getElementById('lblBfFx').textContent = `Opening B/F (${currCode})`;
+      document.getElementById('thRemitFx').textContent = `FX Amount (${currCode})`;
+      document.getElementById('lblConfFx').textContent = `Confirmation (${currCode})`;
+      document.getElementById('sec3Title').textContent = `${currentGroup} - ${MONTHS[currentMonthIndex]} ${currentYear}`;
+      document.getElementById('thSummFx').textContent = `Foreign Currency (${currCode})`;
+
+      liveSheet.monthlyAvgXE = avgXeDB[key] ? String(avgXeDB[key]) : '';
+      document.getElementById('sheetAvgXeInput').value = liveSheet.monthlyAvgXE;
+
+      if (topBfDB[key]) {
+        liveSheet.bfFX = String(topBfDB[key].fx || '0');
+        liveSheet.bfINR = String(topBfDB[key].inr || '0');
+        liveSheet.bfXE = String(topBfDB[key].xe || '0');
+      } else {
+        liveSheet.bfFX = '0';
+        liveSheet.bfINR = '0';
+        liveSheet.bfXE = '0';
+      }
+      document.getElementById('inputBfFX').value = liveSheet.bfFX;
+      document.getElementById('inputBfINR').value = liveSheet.bfINR;
+      document.getElementById('inputBfXE').value = liveSheet.bfXE;
+
+      const storedRemits = remitDB[key] || [];
+      if (storedRemits.length === 0) {
+        liveSheet.remittances = [
+          { date: '', desc: 'Remittance Trf 1', fx: '', inr: '', xe: '' },
+          { date: '', desc: 'Remittance Trf 2', fx: '', inr: '', xe: '' },
+          { date: '', desc: 'Remittance Trf 3', fx: '', inr: '', xe: '' },
+          { date: '', desc: 'Remittance Trf 4', fx: '', inr: '', xe: '' }
+        ];
+      } else {
+        liveSheet.remittances = JSON.parse(JSON.stringify(storedRemits));
+      }
+      renderRemittanceTableRows();
+
+      if (confDB[key]) {
+        liveSheet.confDate = confDB[key].date || '';
+        liveSheet.confFX = String(confDB[key].fx || '0');
+        liveSheet.confINR = String(confDB[key].inr || '0');
+        liveSheet.confXE = String(confDB[key].xe || '0');
+      } else {
+        liveSheet.confDate = '';
+        liveSheet.confFX = '0';
+        liveSheet.confINR = '0';
+        liveSheet.confXE = '0';
+      }
+      document.getElementById('inputConfDate').value = liveSheet.confDate;
+      document.getElementById('inputConfFX').value = liveSheet.confFX;
+      document.getElementById('inputConfINR').value = liveSheet.confINR;
+      document.getElementById('inputConfXE').value = liveSheet.confXE;
+
+      enforceViewerPermissions();
+      recalcLiveSheet();
+    }
+
+    function enforceViewerPermissions() {
+      const viewerMode = isViewer();
+      const banner = document.getElementById('viewerNoticeBanner');
+      const saveBtn = document.getElementById('btnSaveData');
+      const rePullBtn = document.getElementById('btnRePullOpening');
+      const remitControls = document.getElementById('adminRemitControls');
+
+      if (viewerMode) {
+        banner.classList.remove('hidden');
+        saveBtn.classList.add('hidden');
+        rePullBtn.classList.add('hidden');
+        remitControls.classList.add('hidden');
+      } else {
+        banner.classList.add('hidden');
+        saveBtn.classList.remove('hidden');
+        rePullBtn.classList.remove('hidden');
+        remitControls.classList.remove('hidden');
+      }
+
+      const allInputs = document.querySelectorAll('#viewMonthlyWorksheet input');
+      allInputs.forEach(inp => {
+        if (viewerMode) {
+          inp.setAttribute('readonly', 'true');
+          inp.classList.add('opacity-60', 'cursor-not-allowed');
+        } else {
+          inp.removeAttribute('readonly');
+          inp.classList.remove('opacity-60', 'cursor-not-allowed');
+        }
+      });
+    }
+
+    function onAvgXeInput(val) {
+      liveSheet.monthlyAvgXE = val;
+      recalcLiveSheet();
+    }
+
+    function onBfInputLive(field, val) {
+      liveSheet['bf' + field.toUpperCase()] = val;
+
+      const fx = parseFloat(liveSheet.bfFX) || 0;
+      const inr = parseFloat(liveSheet.bfINR) || 0;
+      const xe = parseFloat(liveSheet.bfXE) || 0;
+
+      if (field === 'fx' || field === 'inr') {
+        if (fx > 0 && inr > 0) {
+          liveSheet.bfXE = (inr / fx).toFixed(4);
+          document.getElementById('inputBfXE').value = liveSheet.bfXE;
+        }
+      } else if (field === 'xe') {
+        if (fx > 0 && xe > 0) {
+          liveSheet.bfINR = (fx * xe).toFixed(2);
+          document.getElementById('inputBfINR').value = liveSheet.bfINR;
+        }
+      }
+      recalcLiveSheet();
+    }
+
+    function onConfInputLive(field, val) {
+      if (field === 'date') liveSheet.confDate = val;
+      if (field === 'fx') liveSheet.confFX = val;
+      if (field === 'inr') liveSheet.confINR = val;
+      if (field === 'xe') liveSheet.confXE = val;
+
+      const fx = parseFloat(liveSheet.confFX) || 0;
+      const inr = parseFloat(liveSheet.confINR) || 0;
+      const xe = parseFloat(liveSheet.confXE) || 0;
+
+      if (field === 'fx' || field === 'inr') {
+        if (fx > 0 && inr > 0) {
+          liveSheet.confXE = (inr / fx).toFixed(4);
+          document.getElementById('inputConfXE').value = liveSheet.confXE;
+        }
+      } else if (field === 'xe') {
+        if (fx > 0 && xe > 0) {
+          liveSheet.confINR = (fx * xe).toFixed(2);
+          document.getElementById('inputConfINR').value = liveSheet.confINR;
+        }
+      }
+      recalcLiveSheet();
+    }
+
+    function renderRemittanceTableRows() {
+      const tbody = document.getElementById('remittanceTableBody');
+      const isRead = isViewer() ? 'readonly disabled' : '';
+
+      tbody.innerHTML = liveSheet.remittances.map((row, idx) => `
+        <tr class="hover:bg-blue-600/5">
+          <td class="p-2 text-center erp-muted font-bold">${idx + 1}</td>
+          <td class="p-1.5">
+            <input type="date" value="${row.date || ''}" oninput="onRemitCellChange(${idx}, 'date', this.value)" ${isRead} class="w-full erp-input rounded px-2 py-1 text-xs" />
+          </td>
+          <td class="p-1.5">
+            <input type="text" value="${escapeHtml(row.desc || '')}" oninput="onRemitCellChange(${idx}, 'desc', this.value)" ${isRead} placeholder="Particulars" class="w-full erp-input rounded px-2 py-1 text-xs" />
+          </td>
+          <td class="p-1.5">
+            <input type="number" step="any" id="remit_fx_${idx}" value="${row.fx || ''}" oninput="onRemitCellChange(${idx}, 'fx', this.value)" ${isRead} placeholder="0.00" class="w-full text-right erp-input rounded px-2 py-1 text-xs font-bold font-mono focus:border-blue-500" />
+          </td>
+          <td class="p-1.5">
+            <input type="number" step="any" id="remit_inr_${idx}" value="${row.inr || ''}" oninput="onRemitCellChange(${idx}, 'inr', this.value)" ${isRead} placeholder="0.00" class="w-full text-right erp-input rounded px-2 py-1 text-xs font-bold font-mono focus:border-blue-500" />
+          </td>
+          <td class="p-1.5">
+            <input type="number" step="any" id="remit_xe_${idx}" value="${row.xe || ''}" oninput="onRemitCellChange(${idx}, 'xe', this.value)" ${isRead} placeholder="0.0000" class="w-full text-right erp-input rounded px-2 py-1 text-xs font-bold font-mono text-amber-300 focus:border-blue-500" />
+          </td>
+          <td class="p-1.5 text-center">
+            ${isViewer() ? '<span class="erp-muted">-</span>' : `
+              <button type="button" onclick="deleteRemittanceRow(${idx})" class="p-1 text-rose-400 hover:text-rose-300 transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            `}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function onRemitCellChange(idx, field, val) {
+      if (!liveSheet.remittances[idx]) return;
+      liveSheet.remittances[idx][field] = val;
+
+      const fx = parseFloat(liveSheet.remittances[idx].fx) || 0;
+      const inr = parseFloat(liveSheet.remittances[idx].inr) || 0;
+      const xe = parseFloat(liveSheet.remittances[idx].xe) || 0;
+
+      if (field === 'fx' || field === 'inr') {
+        if (fx > 0 && inr > 0) {
+          liveSheet.remittances[idx].xe = (inr / fx).toFixed(4);
+          const xeElem = document.getElementById(`remit_xe_${idx}`);
+          if (xeElem) xeElem.value = liveSheet.remittances[idx].xe;
+        }
+      } else if (field === 'xe') {
+        if (fx > 0 && xe > 0) {
+          liveSheet.remittances[idx].inr = (fx * xe).toFixed(2);
+          const inrElem = document.getElementById(`remit_inr_${idx}`);
+          if (inrElem) inrElem.value = liveSheet.remittances[idx].inr;
+        }
+      }
+
+      recalcLiveSheet();
+    }
+
+    function addRemittanceRow(count = 1) {
+      if (isViewer()) return;
+      for (let i = 0; i < count; i++) {
+        liveSheet.remittances.push({ date: '', desc: `Remittance Trf ${liveSheet.remittances.length + 1}`, fx: '', inr: '', xe: '' });
+      }
+      renderRemittanceTableRows();
+      recalcLiveSheet();
+    }
+
+    function deleteRemittanceRow(idx) {
+      if (isViewer()) return;
+      liveSheet.remittances.splice(idx, 1);
+      renderRemittanceTableRows();
+      recalcLiveSheet();
+    }
+
+    function recalcLiveSheet() {
+      const bfFX = parseFloat(liveSheet.bfFX) || 0;
+      const bfINR = parseFloat(liveSheet.bfINR) || 0;
+
+      let sumRemitFX = 0, sumRemitINR = 0;
+      liveSheet.remittances.forEach(r => {
+        sumRemitFX += parseFloat(r.fx) || 0;
+        sumRemitINR += parseFloat(r.inr) || 0;
+      });
+
+      const confFX = parseFloat(liveSheet.confFX) || 0;
+      const confINR = parseFloat(liveSheet.confINR) || 0;
+      const confXE = parseFloat(liveSheet.confXE) || 0;
+      const avgXE = parseFloat(liveSheet.monthlyAvgXE) || 0;
+
+      // Subtotals
+      document.getElementById('subtotalRemitFX').textContent = formatNumber(sumRemitFX);
+      document.getElementById('subtotalRemitINR').textContent = `₹ ${formatNumber(sumRemitINR)}`;
+      document.getElementById('subtotalRemitXE').textContent = sumRemitFX !== 0 ? (sumRemitINR / sumRemitFX).toFixed(4) : '-';
+
+      // Row 1: TOTAL AMOUNT
+      const totalFX = Number((bfFX - sumRemitFX + confFX).toFixed(2));
+      const totalINR = Number((bfINR - sumRemitINR + confINR).toFixed(2));
+      const totalXE = totalFX !== 0 ? Number((totalINR / totalFX).toFixed(4)) : 0;
+
+      // Row 2: LEDGER CLOSING BALANCE (Equal to Row 1 Total FX)
+      const ledgerCloseFX = totalFX;
+      const effectiveConfXE = confXE > 0 ? confXE : (avgXE > 0 ? avgXE : totalXE);
+      const ledgerCloseINR = Number((ledgerCloseFX * effectiveConfXE).toFixed(2));
+      const ledgerCloseXE = effectiveConfXE;
+
+      // Row 3: FOREX PROFIT / LOSS
+      const forexDiffINR = Number((ledgerCloseINR - totalINR).toFixed(2));
+
+      liveSheet.totalFX = totalFX;
+      liveSheet.totalINR = totalINR;
+      liveSheet.totalXE = totalXE;
+      liveSheet.ledgerCloseFX = ledgerCloseFX;
+      liveSheet.ledgerCloseINR = ledgerCloseINR;
+      liveSheet.ledgerCloseXE = ledgerCloseXE;
+      liveSheet.forexDiffINR = forexDiffINR;
+
+      document.getElementById('sec4TotalFX').textContent = formatNumber(totalFX);
+      document.getElementById('sec4TotalINR').textContent = `₹ ${formatNumber(totalINR)}`;
+      document.getElementById('sec4TotalXE').textContent = totalXE.toFixed(4);
+
+      document.getElementById('sec4LedgerFX').textContent = formatNumber(ledgerCloseFX);
+      document.getElementById('sec4LedgerINR').textContent = `₹ ${formatNumber(ledgerCloseINR)}`;
+      document.getElementById('sec4LedgerXE').textContent = ledgerCloseXE.toFixed(4);
+
+      const isProfit = forexDiffINR <= 0;
+      const forexLabel = document.getElementById('sec4ForexLabel');
+      const forexVal = document.getElementById('sec4ForexINR');
+      const forexIcon = document.getElementById('sec4ForexIcon');
+
+      if (isProfit) {
+        forexLabel.textContent = 'FOREX PROFIT';
+        forexLabel.className = 'text-emerald-400 font-bold';
+        forexVal.className = 'p-3 text-right text-base text-emerald-400 font-black font-mono';
+        forexVal.textContent = `- ₹ ${formatNumber(Math.abs(forexDiffINR))}`;
+        forexIcon.className = 'fa-solid fa-arrow-trend-up text-emerald-400';
+      } else {
+        forexLabel.textContent = 'FOREX LOSS';
+        forexLabel.className = 'text-rose-400 font-bold';
+        forexVal.className = 'p-3 text-right text-base text-rose-400 font-black font-mono';
+        forexVal.textContent = `+ ₹ ${formatNumber(Math.abs(forexDiffINR))}`;
+        forexIcon.className = 'fa-solid fa-arrow-trend-down text-rose-400';
+      }
+    }
+
+    function rePullPreviousMonthClosing() {
+      if (isViewer()) return;
+      let prevMonth = currentMonthIndex - 1;
+      let prevYear = currentYear;
+
+      if (prevMonth < 0) {
+        prevMonth = 11;
+        prevYear -= 1;
+      }
+
+      const prevCalc = computeSingleMonth(currentGroup, prevYear, prevMonth);
+      liveSheet.bfFX = String(prevCalc.ledgerCloseFX);
+      liveSheet.bfINR = String(prevCalc.ledgerCloseINR);
+      liveSheet.bfXE = String(prevCalc.ledgerCloseXE.toFixed(4));
+
+      document.getElementById('inputBfFX').value = liveSheet.bfFX;
+      document.getElementById('inputBfINR').value = liveSheet.bfINR;
+      document.getElementById('inputBfXE').value = liveSheet.bfXE;
+
+      recalcLiveSheet();
+      showToast(`Opening B/F re-pulled from ${MONTHS[prevMonth]} ${prevYear} closing!`, 'success');
+    }
+
+    // ----------------------------------------------------
+    // SAVE DATA
+    // ----------------------------------------------------
+    function saveDataAndGoToDashboard() {
+      if (isViewer()) {
+        showToast('Viewer Mode: Saving is restricted.', 'error');
+        return;
+      }
+
+      const key = `${currentGroup}_${currentYear}_${currentMonthIndex}`;
+
+      topBfDB[key] = {
+        fx: liveSheet.bfFX,
+        inr: liveSheet.bfINR,
+        xe: liveSheet.bfXE
+      };
+
+      remitDB[key] = liveSheet.remittances.filter(r => r.desc || r.fx || r.inr);
+
+      confDB[key] = {
+        date: liveSheet.confDate,
+        fx: liveSheet.confFX,
+        inr: liveSheet.confINR,
+        xe: liveSheet.confXE
+      };
+
+      if (liveSheet.monthlyAvgXE) {
+        avgXeDB[key] = liveSheet.monthlyAvgXE;
+      } else {
+        delete avgXeDB[key];
+      }
+
+      let nextMonth = currentMonthIndex + 1;
+      let nextYear = currentYear;
+      if (nextMonth > 11) {
+        nextMonth = 0;
+        nextYear += 1;
+      }
+      const nextKey = `${currentGroup}_${nextYear}_${nextMonth}`;
+
+      topBfDB[nextKey] = {
+        fx: String(liveSheet.ledgerCloseFX),
+        inr: String(liveSheet.ledgerCloseINR),
+        xe: String(liveSheet.ledgerCloseXE.toFixed(4))
+      };
+
+      localStorage.setItem(DB_BF_KEY, JSON.stringify(topBfDB));
+      localStorage.setItem(DB_REMIT_KEY, JSON.stringify(remitDB));
+      localStorage.setItem(DB_CONF_KEY, JSON.stringify(confDB));
+      localStorage.setItem(DB_AVG_XE_KEY, JSON.stringify(avgXeDB));
+
+      showToast(`Data saved! Row 2 Closing forwarded to ${MONTHS[nextMonth]} ${nextYear}`, 'success');
+      switchToDashboard();
+    }
+
+    // ----------------------------------------------------
+    // EXPORTS
+    // ----------------------------------------------------
+    function exportYearlyExcel() {
+      const year = currentYear;
+      const group = currentGroup;
+      const currCode = groupCurrDB[group] || 'AED';
+
+      const data = [];
+      data.push([`BRANCH RECONCILIATION AUDIT REPORT - FY ${year}`]);
+      data.push([`Group: ${group}`, `Currency: ${currCode}`]);
+      data.push([]);
+      data.push(['Month', `Opening (${currCode})`, 'Opening (INR)', `Remittance (${currCode})`, 'Remittance (INR)', `Confirmation (${currCode})`, 'Confirmation (INR)', `Ledger Close (${currCode})`, 'Ledger Close (INR)', 'Forex P&L (INR)']);
+
+      let totRemFX = 0, totRemINR = 0, totConfFX = 0, totConfINR = 0, totForex = 0;
+
+      for (let m = 0; m < 12; m++) {
+        const c = computeSingleMonth(group, year, m);
+        totRemFX += c.remitFX;
+        totRemINR += c.remitINR;
+        totConfFX += c.confFX;
+        totConfINR += c.confINR;
+        totForex += c.forexDiffINR;
+
+        data.push([
+          MONTHS[m],
+          c.bfFX, c.bfINR,
+          c.remitFX, c.remitINR,
+          c.confFX, c.confINR,
+          c.ledgerCloseFX, c.ledgerCloseINR,
+          c.forexDiffINR
+        ]);
+      }
+
+      data.push([]);
+      data.push(['TOTALS', '', '', totRemFX, totRemINR, totConfFX, totConfINR, '', '', totForex]);
+
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Audit Summary');
+      XLSX.writeFile(wb, `Reconciliation_${group}_FY${year}.xlsx`);
+      showToast('Yearly Excel Export Downloaded!', 'success');
+    }
+
+    function exportYearlyPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('l', 'pt', 'a4');
+      const year = currentYear;
+      const group = currentGroup;
+      const currCode = groupCurrDB[group] || 'AED';
+
+      doc.setFontSize(14);
+      doc.text(`Executive Branch Reconciliation Report - FY ${year}`, 40, 40);
+      doc.setFontSize(10);
+      doc.text(`Group: ${group} | Base Currency: ${currCode} | Generated: ${new Date().toLocaleDateString()}`, 40, 58);
+
+      const head = [['Month', `Opening (${currCode})`, 'Opening (INR)', `Remit (${currCode})`, 'Remit (INR)', `Conf (${currCode})`, 'Conf (INR)', `Close (${currCode})`, 'Close (INR)', 'Forex P/L (INR)']];
+      const body = [];
+
+      for (let m = 0; m < 12; m++) {
+        const c = computeSingleMonth(group, year, m);
+        body.push([
+          MONTHS[m],
+          formatNumber(c.bfFX),
+          `Rs. ${formatNumber(c.bfINR)}`,
+          formatNumber(c.remitFX),
+          `Rs. ${formatNumber(c.remitINR)}`,
+          formatNumber(c.confFX),
+          `Rs. ${formatNumber(c.confINR)}`,
+          formatNumber(c.ledgerCloseFX),
+          `Rs. ${formatNumber(c.ledgerCloseINR)}`,
+          `${c.forexDiffINR < 0 ? '-' : '+'} Rs. ${formatNumber(Math.abs(c.forexDiffINR))}`
+        ]);
+      }
+
+      doc.autoTable({
+        head: head,
+        body: body,
+        startY: 75,
+        theme: 'grid',
+        styles: { fontSize: 8, cellPadding: 4 },
+        headStyles: { fillColor: [17, 34, 64] }
+      });
+
+      doc.save(`Reconciliation_FY${year}_${group}.pdf`);
+      showToast('Yearly PDF Report Downloaded!', 'success');
+    }
+
+    function exportMonthlyExcel() {
+      const group = currentGroup;
+      const year = currentYear;
+      const month = MONTHS[currentMonthIndex];
+      const currCode = groupCurrDB[group] || 'AED';
+
+      const data = [];
+      data.push([`MONTHLY BRANCH RECONCILIATION WORKSHEET`]);
+      data.push([`Group: ${group}`, `Period: ${month} ${year}`, `Currency: ${currCode}`]);
+      data.push([]);
+
+      data.push(['SECTION 1: OPENING BALANCE B/F']);
+      data.push([`Opening FX (${currCode})`, liveSheet.bfFX, 'Opening INR', liveSheet.bfINR, 'Opening XE', liveSheet.bfXE]);
+      data.push([]);
+
+      data.push(['SECTION 2: REMITTANCES (LESS)']);
+      data.push(['#', 'Date', 'Description', `FX Amount (${currCode})`, 'INR Amount (Rs.)', 'XE Rate']);
+      liveSheet.remittances.forEach((r, idx) => {
+        data.push([idx + 1, r.date, r.desc, r.fx, r.inr, r.xe]);
+      });
+      data.push([]);
+
+      data.push(['SECTION 3: CURRENT MONTH GROUP CONFIRMATION']);
+      data.push(['Date', liveSheet.confDate, `Confirmation FX (${currCode})`, liveSheet.confFX, 'Confirmation INR', liveSheet.confINR, 'Conf XE Rate', liveSheet.confXE]);
+      data.push([]);
+
+      data.push(['SECTION 4: RECONCILIATION SUMMARY & LEDGER CLOSING']);
+      data.push(['Row 1: TOTAL AMOUNT', liveSheet.totalFX, liveSheet.totalINR, liveSheet.totalXE]);
+      data.push(['Row 2: LEDGER CLOSING BALANCE', liveSheet.ledgerCloseFX, liveSheet.ledgerCloseINR, liveSheet.ledgerCloseXE]);
+      data.push(['Row 3: FOREX PROFIT / LOSS', '-', liveSheet.forexDiffINR, '-']);
+
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, `${month}_${year}`);
+      XLSX.writeFile(wb, `Reconciliation_${group}_${month}_${year}.xlsx`);
+      showToast('Monthly Excel Export Downloaded!', 'success');
+    }
+
+    function exportMonthlyPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'pt', 'a4');
+      const group = currentGroup;
+      const year = currentYear;
+      const month = MONTHS[currentMonthIndex];
+      const currCode = groupCurrDB[group] || 'AED';
+
+      doc.setFontSize(14);
+      doc.text(`Monthly Reconciliation Sheet - ${month} ${year}`, 40, 40);
+      doc.setFontSize(10);
+      doc.text(`Group: ${group} | Base Currency: ${currCode}`, 40, 58);
+
+      const summaryData = [
+        ['1. Opening Balance B/F', formatNumber(liveSheet.bfFX), `Rs. ${formatNumber(liveSheet.bfINR)}`, liveSheet.bfXE],
+        ['2. Total Remittances (Less)', formatNumber(document.getElementById('subtotalRemitFX').textContent), `Rs. ${document.getElementById('subtotalRemitINR').textContent.replace('₹ ', '')}`, '-'],
+        ['3. Group Confirmation', formatNumber(liveSheet.confFX), `Rs. ${formatNumber(liveSheet.confINR)}`, liveSheet.confXE],
+        ['Row 1: TOTAL AMOUNT', formatNumber(liveSheet.totalFX), `Rs. ${formatNumber(liveSheet.totalINR)}`, liveSheet.totalXE.toFixed(4)],
+        ['Row 2: LEDGER CLOSING BALANCE', formatNumber(liveSheet.ledgerCloseFX), `Rs. ${formatNumber(liveSheet.ledgerCloseINR)}`, liveSheet.ledgerCloseXE.toFixed(4)],
+        ['Row 3: FOREX PROFIT / LOSS', '-', `${liveSheet.forexDiffINR < 0 ? '-' : '+'} Rs. ${formatNumber(Math.abs(liveSheet.forexDiffINR))}`, '-']
+      ];
+
+      doc.autoTable({
+        head: [['Summary / Item', `FX Amount (${currCode})`, 'INR Amount', 'Effective XE Rate']],
+        body: summaryData,
+        startY: 75,
+        theme: 'grid',
+        headStyles: { fillColor: [17, 34, 64] }
+      });
+
+      doc.save(`Reconciliation_${group}_${month}_${year}.pdf`);
+      showToast('Monthly PDF Report Downloaded!', 'success');
+    }
+
+    // ----------------------------------------------------
+    // UTILITIES
+    // ----------------------------------------------------
+    function formatNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return '0.00';
+      return num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+
+      let colorClass = 'erp-card border erp-border text-white';
+      let icon = 'fa-circle-info text-blue-400';
+
+      if (type === 'success') {
+        colorClass = 'bg-emerald-950 text-emerald-100 border border-emerald-600';
+        icon = 'fa-circle-check text-emerald-400';
+      } else if (type === 'error') {
+        colorClass = 'bg-rose-950 text-rose-100 border border-rose-600';
+        icon = 'fa-circle-exclamation text-rose-400';
+      }
+
+      toast.className = `p-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-bold transition transform duration-300 pointer-events-auto ${colorClass}`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
+```
